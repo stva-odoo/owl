@@ -1,0 +1,28 @@
+<templates>
+
+  <div t-name="LineComponent" style="margin-bottom:10px">
+    <div>
+      <span t-out="props.line.name" />
+      <span t-on-click="delete" style="margin-left:5px;color:red;cursor:pointer;">✖</span>
+    </div>
+  </div>
+
+  <div t-name="OrderScreen">
+    <t t-foreach="lines" t-as="line" t-key="line.id">
+      <OrderLineComponent line="line" />
+    </t>
+  </div>
+
+  <div t-name="Root">
+    <t t-if="store.screen=='order'">
+      <a href="#" t-on-click="hideOrderScreen">Hide order</a>
+      <br />
+      <br />
+      <OrderScreen />
+    </t>
+    <t t-else="">
+      <a href="#" t-on-click="displayOrderScreen"> Show order</a>
+    </t>
+
+  </div>
+</templates>
